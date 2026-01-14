@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Apartments Homa Bay</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-bg {
+            /* Fallback to a nice dark gradient if main image fails */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('_DSC0399.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #333; /* Fallback color */
+        }
+        .property-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .property-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-pink-600 flex items-center gap-2">
+                <i class="fa-solid fa-building"></i> Bella Apartments
+            </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="hover:text-pink-600 font-medium transition">Home</a>
+                <a href="#listings" class="hover:text-pink-600 font-medium transition">Listings</a>
+                <a href="#location" class="hover:text-pink-600 font-medium transition">Location</a>
+                <a href="#contact" class="hover:text-pink-600 font-medium transition">Contact</a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-gray-600 text-2xl" onclick="toggleMobileMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t p-4 absolute w-full shadow-lg top-16 left-0">
+            <a href="#home" class="block py-2 hover:text-pink-600">Home</a>
+            <a href="#listings" class="block py-2 hover:text-pink-600">Listings</a>
+            <a href="#location" class="block py-2 hover:text-pink-600">Location</a>
+            <a href="#contact" class="block py-2 hover:text-pink-600">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg h-screen flex items-center justify-center text-center px-4">
+        <div class="text-white max-w-3xl">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 drop-shadow-lg">Welcome to Bella Apartments</h1>
+            <p class="text-xl md:text-2xl mb-8 drop-shadow-md">Modern Living in Homa Bay. Airbnb & Long-term Rentals.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#listings" class="bg-pink-600 hover:bg-pink-700 text-white font-semibold py-3 px-8 rounded-full transition shadow-lg inline-flex items-center justify-center gap-2">
+                    View Rooms <i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="#location" class="bg-white hover:bg-gray-100 text-pink-600 font-semibold py-3 px-8 rounded-full transition shadow-lg inline-flex items-center justify-center gap-2">
+                    See Location <i class="fa-solid fa-map-location-dot"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Listings Section -->
+    <section id="listings" class="py-20 container mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Available Units</h2>
+            <div class="w-20 h-1 bg-pink-600 mx-auto rounded"></div>
+            <p class="text-gray-600 mt-4">Clean, secure, and fully serviced with Internet & Water.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap justify-center gap-4 mb-12">
+            <button onclick="filterProperties('all')" class="filter-btn active bg-pink-600 text-white px-6 py-2 rounded-full shadow-md hover:bg-pink-700 transition" data-filter="all">All</button>
+            <button onclick="filterProperties('airbnb')" class="filter-btn bg-white text-gray-600 px-6 py-2 rounded-full shadow-sm border border-gray-200 hover:bg-gray-100 transition" data-filter="airbnb">Airbnb (Short Stay)</button>
+            <button onclick="filterProperties('rental')" class="filter-btn bg-white text-gray-600 px-6 py-2 rounded-full shadow-sm border border-gray-200 hover:bg-gray-100 transition" data-filter="rental">Monthly Rental</button>
+        </div>
+
+        <!-- Property Grid -->
+        <div id="property-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <!-- Properties will be injected here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Amenities & Features -->
+    <section class="bg-gray-100 py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="p-4 bg-white rounded-lg shadow-sm">
+                    <i class="fa-solid fa-wifi text-3xl text-pink-500 mb-3"></i>
+                    <h3 class="font-semibold">Fast Internet</h3>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-sm">
+                    <i class="fa-solid fa-faucet-drip text-3xl text-pink-500 mb-3"></i>
+                    <h3 class="font-semibold">Constant Water</h3>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-sm">
+                    <i class="fa-solid fa-shield-halved text-3xl text-pink-500 mb-3"></i>
+                    <h3 class="font-semibold">Secure</h3>
+                </div>
+                <div class="p-4 bg-white rounded-lg shadow-sm">
+                    <i class="fa-solid fa-square-parking text-3xl text-pink-500 mb-3"></i>
+                    <h3 class="font-semibold">Parking</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location / Map Section -->
+    <section id="location" class="py-20 container mx-auto px-6">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Our Location</h2>
+            <div class="w-20 h-1 bg-pink-600 mx-auto rounded"></div>
+            <p class="text-gray-600 mt-4">Along Sofia Road, Opposite Raila Odinga Stadium, Homa Bay.</p>
+        </div>
+        <div class="w-full h-96 bg-gray-200 rounded-xl overflow-hidden shadow-lg border border-gray-300 relative">
+            <!-- Google Maps Embed for Raila Odinga Stadium Homa Bay -->
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.658638973686!2d34.4578!3d-0.5265!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19d4d1a58c0c166d%3A0x6c6e756184519965!2sRaila%20Odinga%20Stadium!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-building text-pink-500"></i> Bella Apartments
+                    </h3>
+                    <p class="text-gray-400">Your home away from home in Homa Bay. Quality living at affordable rates.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-pink-400">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#listings" class="hover:text-white transition">Vacant Houses</a></li>
+                        <li><a href="#location" class="hover:text-white transition">Find Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-pink-400">Contact Us</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-green-400 text-xl"></i>
+                            <span id="footer-phone">+254 713 662 831</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-red-400 text-xl"></i>
+                            <span>Opp. Raila Odinga Stadium, Sofia Rd</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                &copy; 2024 Bella Apartments Homa Bay.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="#" id="whatsapp-link" target="_blank" class="whatsapp-float bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-xl transition flex items-center gap-2">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span class="hidden md:inline font-semibold pr-2">Chat with us</span>
+    </a>
+
+    <!-- JavaScript logic -->
+    <script>
+        // CONFIGURATION
+        const WHATSAPP_NUMBER = "254713662831"; 
+        const BUSINESS_NAME = "Bella Apartments";
+
+        // Update WhatsApp Links
+        const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=Hi%20${BUSINESS_NAME},%20I%27m%20inquiring%20about%20a%20house.`;
+        document.getElementById('whatsapp-link').href = waLink;
+
+        // Fallback image function if your local files aren't found
+        function imageError(image) {
+            image.onerror = "";
+            image.src = "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"; // Generic fallback
+            return true;
+        }
+
+        const properties = [
+            {
+                id: 1,
+                title: "1 Bedroom Apartment (Rental)",
+                category: "rental",
+                price: "Ksh 17,000 / month",
+                location: "Sofia Rd, Homa Bay",
+                beds: 1,
+                baths: 1,
+                // Using your specific file name. Ensure _DSC0425.jpg is in the same folder.
+                img: "_DSC0425.jpg", 
+                description: "Spacious 1-bedroom unit available immediately. Constant water supply and internet ready."
+            },
+            {
+                id: 2,
+                title: "2 Bedroom Apartment (Rental)",
+                category: "rental",
+                price: "Ksh 22,000 / month",
+                location: "Sofia Rd, Homa Bay",
+                beds: 2,
+                baths: 1,
+                img: "_DSC0427.jpg",
+                description: "Vacant 2-bedroom unit with modern finishes. Secure environment, opposite the stadium."
+            },
+            {
+                id: 3,
+                title: "Airbnb - 1 Bedroom Suite",
+                category: "airbnb",
+                price: "Ksh 3,500 / night",
+                location: "Bella Apts, Homa Bay",
+                beds: 1,
+                baths: 1,
+                img: "_DSC0415.jpg",
+                description: "Cozy and fully furnished for short stays. Perfect for business travelers or couples."
+            },
+            {
+                id: 4,
+                title: "Airbnb - 2 Bedroom Suite",
+                category: "airbnb",
+                price: "Ksh 5,000 / night",
+                location: "Bella Apts, Homa Bay",
+                beds: 2,
+                baths: 2,
+                img: "_DSC0404.jpg",
+                description: "Luxury 2-bedroom furnished apartment. Ideal for families visiting Homa Bay."
+            }
+        ];
+
+        const grid = document.getElementById('property-grid');
+
+        function renderProperties(filter) {
+            grid.innerHTML = ""; 
+            
+            const filteredProps = filter === 'all' 
+                ? properties 
+                : properties.filter(p => p.category === filter);
+
+            if (filteredProps.length === 0) {
+                grid.innerHTML = `<div class="col-span-2 text-center text-gray-500 py-10">No properties found in this category.</div>`;
+                return;
+            }
+
+            filteredProps.forEach(prop => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-2xl overflow-hidden shadow-lg property-card fade-in border border-gray-100";
+                
+                const propMessage = `Hi, I am interested in the ${prop.title} listed for ${prop.price}.`;
+                const propWaLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(propMessage)}`;
+
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${prop.img}" onerror="imageError(this)" alt="${prop.title}" class="w-full h-64 object-cover">
+                        <span class="absolute top-4 left-4 bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
+                            ${prop.category === 'airbnb' ? 'Airbnb / Short Stay' : 'Monthly Rent'}
+                        </span>
+                        <span class="absolute bottom-4 right-4 bg-white/95 text-gray-800 text-sm font-bold px-3 py-1 rounded-lg shadow">
+                            ${prop.price}
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">${prop.title}</h3>
+                        <p class="text-gray-500 text-sm mb-4"><i class="fa-solid fa-location-dot text-red-400 mr-1"></i> ${prop.location}</p>
+                        
+                        <div class="flex items-center gap-4 text-gray-600 text-sm mb-4 border-b border-gray-100 pb-4">
+                            <span><i class="fa-solid fa-bed text-pink-400"></i> ${prop.beds} Beds</span>
+                            <span><i class="fa-solid fa-bath text-pink-400"></i> ${prop.baths} Bath</span>
+                            <span><i class="fa-solid fa-wifi text-pink-400"></i> WiFi</span>
+                        </div>
+
+                        <p class="text-gray-600 text-sm mb-6">${prop.description}</p>
+                        
+                        <a href="${propWaLink}" target="_blank" class="block w-full text-center bg-green-500 hover:bg-green-600 text-white font-semibold py-3 rounded-lg transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp font-bold text-xl"></i> Check Availability
+                        </a>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Button Logic
+        const buttons = document.querySelectorAll('.filter-btn');
+        function filterProperties(category) {
+            buttons.forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-pink-600', 'text-white', 'shadow-md');
+                    btn.classList.remove('bg-white', 'text-gray-600', 'border');
+                } else {
+                    btn.classList.remove('bg-pink-600', 'text-white', 'shadow-md');
+                    btn.classList.add('bg-white', 'text-gray-600', 'border');
+                }
+            });
+            renderProperties(category);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        renderProperties('all');
+
+    </script>
+</body>
+</html>
